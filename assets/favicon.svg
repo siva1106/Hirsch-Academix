@@ -1,0 +1,15 @@
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="ha-grad" x1="4" y1="4" x2="60" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3730a3" />
+      <stop offset="55%" stop-color="#4f46e5" />
+      <stop offset="100%" stop-color="#0d9488" />
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="56" height="56" rx="16" fill="url(#ha-grad)" />
+  <rect x="5.5" y="5.5" width="53" height="53" rx="14.5" stroke="#ffffff" stroke-opacity="0.2" stroke-width="1" />
+  <rect x="17" y="16" width="6.5" height="32" rx="3.25" fill="#ffffff" />
+  <rect x="40.5" y="16" width="6.5" height="32" rx="3.25" fill="#ffffff" />
+  <rect x="20" y="31" width="24" height="5.5" rx="2.75" fill="#ffffff" />
+  <path d="M32 14.5L38 20.5L32 26.5L26 20.5L32 14.5Z" fill="#5eead4" />
+</svg>
