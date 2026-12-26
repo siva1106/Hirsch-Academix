@@ -533,13 +533,16 @@
       })
         .then(function (res) {
           return res.json().catch(function () { return {}; }).then(function (data) {
-            if (!res.ok) {
+            if (!res.ok || data.success === 'false' || data.success === false) {
               throw new Error(data.message || 'Unable to send your enquiry right now.');
             }
             return data;
           });
         })
         .then(function () {
+          form.reset();
+          state.selectedSolutions.clear();
+          renderFormChips();
           okDetail.textContent =
             'Thank you, ' + name + ' (' + institution + '). Your enquiry' +
             (chosenList.length ? ' regarding ' + chosenList.join(', ') : '') +
