@@ -1,7 +1,7 @@
 (function () {
   'use strict';
 
-  var CONTACT_ENDPOINT = 'https://formsubmit.co/ajax/hirschacademix@gmail.com';
+  var CONTACT_ENDPOINT = 'https://script.google.com/macros/s/AKfycby45WPoq7HbPMycTSLpPKPJY6U2BPFKc7TSpIjjble39YbmMbHa8NcyPO8h8rDfb9Re/exec';
 
   var SOLUTIONS = [
     {
@@ -526,14 +526,12 @@
       fetch(CONTACT_ENDPOINT, {
         method: 'POST',
         headers: {
-          'Content-Type': 'application/json',
-          'Accept': 'application/json'
+          'Content-Type': 'text/plain;charset=utf-8'
         },
         body: JSON.stringify(payload)
       })
         .then(function (res) {
           return res.json().catch(function () { return {}; }).then(function (data) {
-            if (!res.ok || data.success === 'false' || data.success === false) {
               throw new Error(data.message || 'Unable to send your enquiry right now.');
             }
             return data;
@@ -546,7 +544,7 @@
           okDetail.textContent =
             'Thank you, ' + name + ' (' + institution + '). Your enquiry' +
             (chosenList.length ? ' regarding ' + chosenList.join(', ') : '') +
-            ' has been sent to our team.';
+            ' has been saved and sent to our team.';
           form.classList.add('hidden');
           okBox.classList.remove('hidden');
         })
