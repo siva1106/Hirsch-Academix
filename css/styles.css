@@ -1447,3 +1447,9 @@ html.dark .success-badge { color: var(--teal-400); }
     font-size: 1.4rem;
   }
 }
+
+/* Fail-safe visibility so sections never stay hidden */
+.reveal {
+  opacity: 1 !important;
+  transform: none !important;
+}

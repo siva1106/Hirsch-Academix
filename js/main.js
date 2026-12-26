@@ -508,9 +508,7 @@
       }).filter(Boolean);
 
       var payload = {
-        _subject: 'New Website Enquiry — ' + institution + ' (' + name + ')',
-        _template: 'table',
-        _replyto: email,
+        _honey: '',
         Name: name,
         Institution: institution,
         Role: role || 'Not provided',
@@ -532,6 +530,7 @@
       })
         .then(function (res) {
           return res.json().catch(function () { return {}; }).then(function (data) {
+            if (!res.ok || data.ok === false || data.success === 'false' || data.success === false) {
               throw new Error(data.message || 'Unable to send your enquiry right now.');
             }
             return data;
@@ -601,7 +600,7 @@
             observer.unobserve(entry.target);
           }
         });
-      }, { threshold: 0.1 });
+      }, { threshold: 0.08 });
       document.querySelectorAll('.reveal').forEach(function (el) { observer.observe(el); });
     } else {
       document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('is-visible'); });
